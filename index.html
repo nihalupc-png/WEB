@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aeline — Save Nature, Save Tomorrow</title>
+  <meta name="description" content="Aeline brings communities together to protect nature and build a sustainable future.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #59783a;
+      --lime: #d8eb73;
+      --ink: #171916;
+      --muted: #777a73;
+      --soft: #f4f5f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #fff;
+      color: var(--ink);
+      font: 400 15px/1.55 "Figtree", system-ui, sans-serif;
+      padding: 10px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.08; letter-spacing: -.025em; }
+    h1 { font-size: clamp(46px, 6.4vw, 88px); }
+    h2 { font-size: clamp(32px, 3.5vw, 48px); }
+    h3 { font-size: 20px; }
+    p { color: var(--muted); }
+    em { color: var(--green); font-style: normal; }
+
+    .wrap { max-width: 1440px; margin: 0 auto; display: grid; gap: 22px; }
+    .panel { background: var(--soft); border-radius: 18px; overflow: hidden; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      border-radius: 30px;
+      background: #eaede3;
+      color: var(--green);
+      padding: 6px 14px;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 18px;
+      font: 500 14px "Figtree", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: #4c682f; }
+    .btn.alt { background: #fff; color: var(--ink); }
+    .btn.alt:hover { background: #eef0e8; }
+    .btn.lime { border-radius: 30px; background: var(--lime); color: var(--ink); }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .logo::before {
+      content: "";
+      width: 30px;
+      height: 20px;
+      background: var(--green);
+      clip-path: polygon(0 100%,25% 15%,50% 0,75% 15%,100% 100%,68% 100%,50% 55%,32% 100%);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 24px 3.5% 40px;
+    }
+    .hero-bg {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 65%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 58% center;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 36%);
+      mask: linear-gradient(90deg, transparent, #000 36%);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    nav ul { display: flex; list-style: none; gap: 34px; font-size: 14px; }
+    nav a:not(.logo):hover { color: var(--green); }
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .copy { max-width: 610px; }
+    .copy > p { max-width: 360px; margin: 22px 0; }
+    .sub {
+      max-width: 370px;
+      display: flex;
+      gap: 4px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+    }
+    .sub input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: none;
+      padding: 0 12px;
+      font: inherit;
+    }
+    .people { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 12px; line-height: 1.3; }
+    .people img { width: 58px; height: 36px; border-radius: 30px; object-fit: cover; }
+    .float {
+      position: absolute;
+      top: 21%;
+      right: 4%;
+      width: 270px;
+      display: grid;
+      gap: 16px;
+    }
+    .float div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 14px;
+      background: rgba(247,245,240,.94);
+      padding: 7px;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 12px 30px rgba(27,40,20,.08);
+    }
+    .float div:nth-child(2) { transform: translateX(16px); }
+    .float div:nth-child(3) { transform: translateX(-38px); }
+    .float img { width: 58px; height: 74px; flex: 0 0 58px; border-radius: 9px; object-fit: cover; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats div {
+      min-width: 132px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.78);
+      color: var(--muted);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .stats b { display: block; color: var(--green); font-size: 24px; font-weight: 500; }
+
+    .mission {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px 3.5%;
+    }
+    .mission-copy p { max-width: 360px; margin: 20px 0 28px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mc {
+      position: relative;
+      isolation: isolate;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--i) center/cover;
+      color: #fff;
+      padding: 18px;
+    }
+    .mc::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 35%, rgba(14,31,22,.92)); }
+    .mc i { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 50%; background: #fff; font-size: 20px; font-style: normal; }
+    .mc p { margin-top: 14px; color: #fff; }
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: -20px;
+      border-radius: 14px;
+      border-top: 1px solid #e6e6e2;
+      background: var(--soft);
+      color: #999;
+      padding: 22px 5%;
+      font-weight: 600;
+    }
+
+    .init {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 30px;
+      padding: 28px 2.5%;
+    }
+    .ic { overflow: hidden; border-radius: 16px; background: #fff; }
+    .ic figure { position: relative; }
+    .ic figure img { width: 100%; aspect-ratio: 6/5; object-fit: cover; }
+    .ic figcaption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      border-radius: 20px;
+      background: #fff;
+      padding: 3px 12px;
+      font-size: 12px;
+    }
+    .ic section { padding: 18px 14px; }
+    .ic p { margin: 12px 0 18px; font-size: 13px; }
+    .arrows { text-align: right; }
+    .arrows button {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+    }
+    .impact { padding: 10px 0 0; }
+    .impact > p { margin-top: 16px; }
+    .impact-link { display: inline-block; margin-top: 16px; color: var(--green); }
+    .news { margin-top: 22px; border-radius: 16px; background: var(--lime); padding: 22px; }
+    .news p { margin: 8px 0 14px; color: var(--ink); font-size: 13px; }
+    .success { min-height: 44px; display: flex; align-items: center; border-radius: 10px; background: #fff; padding: 10px 12px; color: var(--green); }
+
+    footer {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: 24px;
+      padding: 16px 4% 30px;
+      font-size: 13px;
+    }
+    footer a { display: block; margin-top: 10px; color: var(--muted); }
+    footer a:hover { color: var(--green); }
+    .social { display: flex; gap: 10px; }
+    .social a {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      margin-top: 12px;
+      border-radius: 50%;
+      background: #aaa;
+      color: #fff;
+    }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+    @media (max-width: 960px) {
+      .hero { min-height: 700px; }
+      .hero-bg { width: 100%; opacity: .24; -webkit-mask: none; mask: none; }
+      .menu-btn { display: block; }
+      nav > .btn { display: none; }
+      nav ul {
+        position: absolute;
+        z-index: 20;
+        top: 76px;
+        left: 3.5%;
+        right: 3.5%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        border-radius: 14px;
+        background: rgba(255,255,255,.96);
+        box-shadow: 0 18px 40px rgba(20,30,16,.12);
+        padding: 8px;
+      }
+      nav ul.open { display: flex; }
+      nav li a { display: block; border-radius: 8px; padding: 12px 14px; }
+      .float { position: static; width: 100%; grid-template-columns: repeat(3, 1fr); }
+      .float div:nth-child(n) { transform: none; }
+      .mission, .init { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 0; }
+      .wrap { gap: 10px; }
+      .panel { border-radius: 0; }
+      .hero { min-height: 680px; padding: 20px 20px 24px; }
+      .hero-bg { opacity: .16; }
+      .copy { padding-top: 40px; }
+      .copy > p { max-width: 300px; }
+      .float { grid-template-columns: 1fr; gap: 8px; }
+      .float div { max-width: 260px; }
+      .float div:nth-child(2) { margin-left: auto; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; }
+      .stats div { min-width: 0; padding: 12px 8px; }
+      .mission { padding: 34px 20px; }
+      .mission-copy { margin-bottom: 8px; }
+      .three { grid-template-columns: 1fr; }
+      .mc { min-height: 340px; }
+      .trust { margin-top: 0; border-radius: 0; }
+      .init { padding: 28px 20px; }
+      footer { grid-template-columns: 1fr 1fr; padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="panel hero" id="home">
+      <img class="hero-bg" src="images/hero.svg" alt="Lush green forest">
+      <nav aria-label="Main navigation">
+        <a class="logo" href="#home" aria-label="Aeline home">Aeline</a>
+        <ul id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#initiatives">Resources</a></li>
+          <li><a href="#mission">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false">☰</button>
+        <a class="btn lime" href="#newsletter">Get Involved</a>
+      </nav>
+
+      <div class="copy">
+        <span class="tag">TOGETHER FOR A GREENER PLANET</span>
+        <h1>Save <em>Nature</em>,<br>Save Tomorrow.</h1>
+        <p>We unite communities, ideas, and actions to protect our planet and build a sustainable future for all.</p>
+        <form class="sub" data-success="Thanks for joining!">
+          <input type="email" required placeholder="Enter your email" aria-label="Email address">
+          <button class="btn" type="submit">Join Us →</button>
+        </form>
+        <div class="people">
+          <img src="images/people.svg" alt="Aeline community members">
+          <span>Join 15,000+ people<br>making a difference</span>
+        </div>
+      </div>
+
+      <aside class="float" aria-label="Featured areas">
+        <div><img src="images/forest.svg" alt="Forest"><span><b>Reforestation</b><br>Planting trees, restoring forests.</span></div>
+        <div><img src="images/ocean.svg" alt="Ocean"><span><b>Clean Oceans</b><br>Removing waste, protecting marine life.</span></div>
+        <div><img src="images/wildlife.svg" alt="Tiger"><span><b>Wildlife Protection</b><br>Safeguarding species, preserving habitats.</span></div>
+      </aside>
+
+      <div class="stats" aria-label="Aeline impact statistics">
+        <div><b>520K+</b>Trees Planted</div>
+        <div><b>120+</b>Communities</div>
+        <div><b>350+</b>Projects Completed</div>
+        <div><b>100%</b>For the Planet</div>
+      </div>
+    </header>
+
+    <section class="panel mission" id="mission">
+      <div class="mission-copy">
+        <span class="tag">OUR MISSION</span>
+        <h2>We’re Building<br>a <em>Greener</em>,<br>Cleaner, Stronger<br>World.</h2>
+        <p>Through education, action, and innovation, we empower people to protect nature and create lasting change.</p>
+        <a class="btn" href="#projects">Explore Projects →</a>
+        <a class="btn alt" href="#initiatives">Learn More</a>
+      </div>
+      <div class="three">
+        <article class="mc" style="--i:url('images/forest.svg')">
+          <i>🌱</i><h3>Sustainable<br>Land Use</h3><p>Promoting responsible land management.</p>
+        </article>
+        <article class="mc" style="--i:url('images/ocean.svg')">
+          <i>🌊</i><h3>Climate<br>Action</h3><p>Reducing emissions, building resilience.</p>
+        </article>
+        <article class="mc" style="--i:url('images/community.svg')">
+          <i>🏘️</i><h3>Community<br>Empowerment</h3><p>Empowering local heroes, creating impact.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="trust" aria-label="Organizations we work with">
+      <span>TRUSTED BY</span><span>◉ Logoipsum</span><span>⊗ Logoipsum</span><span>⊛ Logoipsum</span>
+      <span>◍ Logoipsum</span><span>◉ Logoipsum</span><span>◍ Logoipsum</span>
+    </div>
+
+    <section class="panel init" id="projects">
+      <div id="initiatives">
+        <span class="tag">OUR INITIATIVES</span>
+        <div class="three initiative-cards">
+          <article class="ic">
+            <figure><img src="images/turtle.svg" alt="Sea turtle swimming"><figcaption>Ocean Cleanup</figcaption></figure>
+            <section><h3>Clean Oceans,<br>Bright Future</h3><p>Removing plastic and debris from our oceans and coastlines.</p><a href="#newsletter">Learn More →</a></section>
+          </article>
+          <article class="ic">
+            <figure><img src="images/waterfall.svg" alt="Waterfall in a green forest"><figcaption>Reforestation</figcaption></figure>
+            <section><h3>More Trees,<br>Better Planet</h3><p>Planting and restoring forests for a healthier Earth.</p><a href="#newsletter">Learn More →</a></section>
+          </article>
+          <article class="ic">
+            <figure><img src="images/planting.svg" alt="Community volunteers working together"><figcaption>Community</figcaption></figure>
+            <section><h3>Stronger Communities,<br>Stronger Future</h3><p>Empowering communities to lead local change.</p><a href="#newsletter">Learn More →</a></section>
+          </article>
+        </div>
+      </div>
+
+      <div class="impact">
+        <div class="arrows">
+          <button type="button" data-direction="-1" aria-label="Previous initiative">←</button>
+          <button type="button" data-direction="1" aria-label="Next initiative">→</button>
+        </div>
+        <h2 style="margin:18px 0">Real Actions. Real Impact.<br>A Better Future.</h2>
+        <p>Discover how we turn ideas into impact through projects that protect our planet and support communities.</p>
+        <a class="impact-link" href="#projects">View All Initiatives →</a>
+        <div class="news" id="newsletter">
+          <h3>Stay Inspired. Stay Informed.</h3>
+          <p>Subscribe to our newsletter and get the latest updates on our projects, stories, and how you can help.</p>
+          <form class="sub" data-success="You’re on the list!">
+            <input type="email" required placeholder="Enter your email" aria-label="Newsletter email address">
+            <button class="btn" type="submit">Subscribe →</button>
+          </form>
+          <div class="people">
+            <img src="images/people.svg" alt="">
+            <span>Join thousands of<br>change-makers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div><a class="logo" href="#home">Aeline</a><p style="max-width:180px;margin-top:12px">Together, we can create a sustainable future for generations to come.</p></div>
+      <div><b>Explore</b><a href="#mission">Our Mission</a><a href="#projects">Projects</a><a href="#initiatives">Resources</a><a href="#newsletter">Newsletter</a></div>
+      <div><b>Get Involved</b><a href="#newsletter">Volunteer</a><a href="#newsletter">Donate</a><a href="#newsletter">Partner With Us</a><a href="#newsletter">Events</a></div>
+      <div><b>Support</b><a href="#contact">FAQs</a><a href="mailto:hello@aeline.org">Contact Us</a><a href="#contact">Privacy Policy</a><a href="#contact">Terms of Use</a></div>
+      <div>
+        <b>Follow Us</b>
+        <div class="social"><a href="#contact" aria-label="Twitter">t</a><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LinkedIn">in</a></div>
+        <p style="margin-top:16px">© <span id="year">2026</span> Aeline. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector(".menu-btn");
+    const menu = document.querySelector("#menu");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      menu.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+
+    document.querySelectorAll("form").forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.checkValidity()) return;
+        const message = document.createElement("div");
+        message.className = "success";
+        message.textContent = form.dataset.success;
+        form.replaceWith(message);
+      });
+    });
+
+    const cards = document.querySelector(".initiative-cards");
+    document.querySelectorAll(".arrows button").forEach(button => {
+      button.addEventListener("click", () => {
+        if (window.innerWidth > 640) return;
+        if (button.dataset.direction === "1") {
+          cards.append(cards.firstElementChild);
+        } else {
+          cards.prepend(cards.lastElementChild);
+        }
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
