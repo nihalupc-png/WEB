@@ -435,7 +435,7 @@
     <footer id="contact">
       <div><a class="logo" href="#home">Aeline</a><p style="max-width:180px;margin-top:12px">Together, we can create a sustainable future for generations to come.</p></div>
       <div><b>Explore</b><a href="#mission">Our Mission</a><a href="#projects">Projects</a><a href="#initiatives">Resources</a><a href="#newsletter">Newsletter</a></div>
-      <div><b>Get Involved</b><a href="#newsletter">Volunteer</a><a href="#newsletter">Donate</a><a href="#newsletter">Partner With Us</a><a href="#newsletter">Events</a></div>
+      <div><b>Get Involved</b><a href="mailto:hello@aeline.org?subject=Aeline%20volunteer%20enquiry">Volunteer</a><a href="mailto:hello@aeline.org?subject=Aeline%20donation%20enquiry">Donate</a><a href="mailto:hello@aeline.org?subject=Aeline%20partnership%20enquiry">Partner With Us</a><a href="#newsletter">Events</a></div>
       <div><b>Support</b><a href="#contact">FAQs</a><a href="mailto:hello@aeline.org">Contact Us</a><a href="#contact">Privacy Policy</a><a href="#contact">Terms of Use</a></div>
       <div>
         <b>Follow Us</b>
@@ -446,6 +446,7 @@
   </div>
 
   <script>
+    const CONTACT_EMAIL = "hello@aeline.org";
     const menuButton = document.querySelector(".menu-btn");
     const menu = document.querySelector("#menu");
 
@@ -461,13 +462,24 @@
       menuButton.textContent = "☰";
     }));
 
-    document.querySelectorAll("form").forEach(form => {
+    document.querySelectorAll("form.sub").forEach(form => {
       form.addEventListener("submit", event => {
         event.preventDefault();
-        if (!form.checkValidity()) return;
-        const message = document.createElement("div");
+        if (!form.reportValidity()) return;
+        const email = form.querySelector('input[type="email"]')?.value.trim();
+        if (!email) return;
+        const isNewsletter = form.closest("#newsletter") !== null;
+        const subject = isNewsletter ? "Aeline newsletter subscription" : "Aeline - Get involved";
+        const body = isNewsletter
+          ? "Please add this email address to the Aeline newsletter: " + email
+          : "I would like to get involved with Aeline. My email address is: " + email;
+        const link = document.createElement("a");
+        link.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        link.click();
+        const message = document.createElement("p");
         message.className = "success";
-        message.textContent = form.dataset.success;
+        message.setAttribute("role", "status");
+        message.textContent = "Your email app is opening. Send the message to complete your request.";
         form.replaceWith(message);
       });
     });
@@ -475,13 +487,18 @@
     const cards = document.querySelector(".initiative-cards");
     document.querySelectorAll(".arrows button").forEach(button => {
       button.addEventListener("click", () => {
-        if (window.innerWidth > 640) return;
         if (button.dataset.direction === "1") {
           cards.append(cards.firstElementChild);
         } else {
           cards.prepend(cards.lastElementChild);
         }
       });
+    });
+
+    document.querySelectorAll('a[href="#contact"]').forEach(link => {
+      if (link.textContent.trim().toLowerCase() === "contact us") {
+        link.href = "mailto:" + CONTACT_EMAIL;
+      }
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
